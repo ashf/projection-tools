@@ -26,7 +26,7 @@ jobs:
       - name: Add-on packs on main stack without clashes
         run: |
           ARGS=()
-          for r in projection.carplay-aa projection.turn-by-turn projection.carplay-ultra projection.ev-routing projection.wifi-recovery; do
+          for r in projection.carplay-aa projection.turn-by-turn projection.carplay-ultra projection.ev-routing projection.wifi-recovery wifi.connect-fix; do
             git clone -q --depth 1 "https://github.com/xwtk/$r.git" "$RUNNER_TEMP/$r"
             [ -d "$RUNNER_TEMP/$r/files/porter/delta" ] && ARGS+=("${r#projection.}=$RUNNER_TEMP/$r/files/porter")
           done
