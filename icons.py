@@ -120,6 +120,13 @@ def wifi_recovery(p):
             (ex - 13 * nx - 2 * tx, ey - 13 * ny - 2 * ty)], INK)
 
 
+def wifi_connect_fix(p):
+    """Wi-Fi with a tick: it connects"""
+    wifi(p, 110, 168, (34, 66, 98), 14, 13)
+    p.dot(184, 186, 44)
+    p.line([(164, 187), (179, 202), (205, 172)], 10, INK)
+
+
 ICONS = {
     "projection.carplay-aa": carplay_aa,
     "projection.carplay-ultra": carplay_ultra,
@@ -127,6 +134,7 @@ ICONS = {
     "projection.turn-by-turn": turn_by_turn,
     "wireless.projection": wireless_projection,
     "projection.wifi-recovery": wifi_recovery,
+    "wifi.connect-fix": wifi_connect_fix,
 }
 
 
