@@ -34,9 +34,9 @@ public class AaLevelTest {
         }
 
         @Override
-        public void reportFuelData(int level, int range, boolean low) {
+        protected void fuel(boolean hasLevel, int level, boolean hasRange, int range, boolean hasLow, boolean low) {
             if (fails.equals("level")) throw new UnsatisfiedLinkError();
-            got.append(level + " % " + range + " m low=" + low + ";");
+            got.append((hasLevel ? level + " % " : "") + (hasRange ? range + " m " : "") + (hasLow ? "low=" + low : "") + ";");
         }
     }
 
@@ -45,13 +45,13 @@ public class AaLevelTest {
         return new int[]{0, 77400, 0, soc, km, low, 0, 1, 0};
     }
 
-    static String level(int soc, int km, int low) {
+    static String level(int soc, int km, int low) throws Exception {
         Fake f = new Fake();
         Aa.sendLevel(f, values(soc, km, low));
         return f.got.toString();
     }
 
-    public static void main(String[] a) {
+    public static void main(String[] a) throws Exception {
         check("model: an EV that gave its capacity", true, Aa.model(car(Car.ELECTRIC)));
         check("model: a plug-in hybrid", true, Aa.model(car(Car.PHEV)));
         check("no model: an EV without its capacity", false, Aa.model(new Car(Car.ELECTRIC, "", -1, "USA")));
@@ -74,6 +74,10 @@ public class AaLevelTest {
         Aa.Sender s = new Aa.Sender(ev, true);
         boolean sent = s.send(new byte[1], car(Car.ELECTRIC), values(60000, 250, 0));
         check("an EV is sent both", "true model;60 % 250000 m low=false;", sent + " " + ev.got);
+
+        Fake between = new Fake();
+        sent = new Aa.Sender(between, true).send(null, car(Car.ELECTRIC), values(60000, 250, 0));
+        check("between two models: the level only", "true 60 % 250000 m low=false;", sent + " " + between.got);
 
         Fake phev = new Fake();
         sent = new Aa.Sender(phev, true).send(new byte[1], car(Car.PHEV), values(60000, 40, 0));
